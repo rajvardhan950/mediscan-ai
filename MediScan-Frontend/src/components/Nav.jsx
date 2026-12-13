@@ -1,54 +1,37 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
-import Logo from "../assets/logo.png"
+import { Link, NavLink } from "react-router-dom";
+import Logo from "../assets/logo.png";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/clerk-react";
+
+const linkStyle = ({ isActive }) =>
+  `px-4 py-1.5 rounded-full ${isActive ? "bg-indigo-600 text-white" : "text-gray-700 hover:bg-indigo-50"}`;
 
 function Nav() {
   return (
-    <nav className="w-full flex-wrap mt-4 mb-6 pl-6 pr-6 gap-5 font-semibold flex items-center justify-between">
-     <div className="flex flex-row gap-5 justofy-center items-center ">
-     <NavLink to="/">
-        <img
-          src={Logo}
-          className="mr-0 w-10 h-10 bg-zinc-400 rounded-full object-cover"
-        />
-      </NavLink><NavLink to="/" className="text-xl">MediScan Ai</NavLink>
-     </div>
-     <div className="flex justify-center itmes-center gap-5">
-     <NavLink
-        to="/"
-        className={(e) => {
-          if (e.isActive == true) return "text-red-500";
-          else return "";
-        }}
-      >
-        Home
-      </NavLink>
-      <NavLink
-        to="/about"
-        className={(e) => {
-          if (e.isActive == true) return "text-red-500";
-          else return "";
-        }}
-      >
-        About
-      </NavLink>
-      <SignedIn>
-      <NavLink to='/allreports' className={(e)=>{
-        if(e.isActive==true) return 'text-red-500'
-        else return "";
-      }}>
-      Reports</NavLink>
-      </SignedIn>
-     </div>
-     <div className="flex justify-center itmes-center ">
-     <SignedOut>
-     <SignInButton/>
-     </SignedOut>
-     <SignedIn>
-     <UserButton />
-      </SignedIn>
-     </div>
+    <nav className="w-full border-b border-gray-200 bg-white px-6 py-3 flex flex-wrap items-center justify-between gap-3 font-medium">
+      <Link to="/" className="flex items-center gap-2 text-xl font-bold text-gray-900">
+        <img src={Logo} alt="MediScan logo" className="w-9 h-9 rounded-lg object-cover" />
+        MediScan
+      </Link>
+
+      <div className="flex items-center gap-2">
+        <NavLink to="/" className={linkStyle}>Home</NavLink>
+        <NavLink to="/about" className={linkStyle}>About</NavLink>
+        <SignedIn>
+          <NavLink to="/allreports" className={linkStyle}>Reports</NavLink>
+        </SignedIn>
+      </div>
+
+      <div>
+        <SignedOut>
+          <div className="border border-indigo-600 text-indigo-600 rounded-full px-4 py-1.5">
+            <SignInButton />
+          </div>
+        </SignedOut>
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
+      </div>
     </nav>
   );
 }
