@@ -1,7 +1,7 @@
 # 🚀 MediScan AI – Your Smart, Secure Health Companion
 
 **MediScan AI** is a privacy-focused AI web application that helps users understand potential health conditions through symptom input and medical image analysis.  
-Based on [MediScan AI] by Raj Vardhan Singh..
+Developed by Raj Vardhan Singh.
 
 ---
 
