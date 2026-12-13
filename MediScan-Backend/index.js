@@ -65,6 +65,10 @@ app.post("/symptom-check", upload.single("image"), async (req, res) => {
   const file = req.file;
   const symptoms = req.body.symptoms;
   const { userId, email, fullName } = req.body;
+  const language =
+    req.body.language === "hinglish"
+      ? "Write the whole report, headings also, in Hinglish (Hindi written in English letters). Do not use Devanagari script."
+      : "Write the report in simple English.";
   
   let user;
   
@@ -120,7 +124,8 @@ app.post("/symptom-check", upload.single("image"), async (req, res) => {
             },
             {
               text: `The user reports the following symptoms: ${symptoms}`
-            }
+            },
+            { text: language }
           ]
         }
       ],

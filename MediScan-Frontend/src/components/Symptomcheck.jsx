@@ -21,6 +21,7 @@ const SymptomCheck = () => {
     const formData = new FormData();
     formData.append("image", data.image[0]);
     formData.append("symptoms", data.symptoms);
+    formData.append("language", data.language);
     formData.append("userId", user.id);
     formData.append("email", user.primaryEmailAddress?.emailAddress || "");
     formData.append("fullName", `${user.firstName || ""} ${user.lastName || ""}`.trim());
@@ -100,6 +101,17 @@ const SymptomCheck = () => {
               className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-400 transition"
             />
             {errors.symptoms && <p className="text-red-600 text-sm mt-2">{errors.symptoms.message}</p>}
+          </div>
+
+          <div>
+            <label className="block text-gray-700 mb-2 font-medium">Report Language</label>
+            <select
+              {...register("language")}
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+            >
+              <option value="english">English</option>
+              <option value="hinglish">Hinglish</option>
+            </select>
           </div>
 
           {/* Submit Button */}
