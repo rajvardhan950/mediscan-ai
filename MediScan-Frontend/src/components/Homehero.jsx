@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import heroImage from '../assets/heroImage.png';
 
 const steps = [
   { title: 'Upload a photo', text: 'Add a clear picture of the affected skin area.' },
@@ -27,6 +28,12 @@ const HomeHero = () => {
           </Link>
         </div>
       </div>
+
+      <img
+        src={heroImage}
+        alt="Person checking symptoms on a laptop"
+        className="w-72 md:w-96 mx-auto mt-10 rounded-2xl shadow-lg"
+      />
 
       <div className="max-w-5xl mx-auto mt-16 grid gap-6 md:grid-cols-3">
         {steps.map((step, i) => (
